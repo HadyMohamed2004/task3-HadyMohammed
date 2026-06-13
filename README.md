@@ -184,7 +184,7 @@ The GUI opens immediately with a two-panel layout:
 
 > _All 10 roles scored and visualised with horizontal score bars_
 
-![Full Ranking](images\FullRanking.png)
+![Full Ranking](images/FullRanking.png)
 
 ### How It Works Tab
 
