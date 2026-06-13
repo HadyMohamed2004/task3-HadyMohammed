@@ -178,7 +178,7 @@ The GUI opens immediately with a two-panel layout:
 
 > _Ranked recommendation cards with score bars, matching skills, and learning gaps_
 
-![Top Matches](images\topMatches.png)
+![Top Matches](images/topMatches.png)
 
 ### Full Ranking Tab
 
