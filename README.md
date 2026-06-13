@@ -20,22 +20,22 @@ This is **Project 3** of the DecodeLabs AI internship series, introducing **Reco
 
 The engine uses **Content-Based Filtering**: it matches a user's skill profile against 10 job role profiles using mathematical vector similarity. No user-history data is needed — the content (skills) itself drives the logic.
 
-> *"The algorithm doesn't guess — it measures. Every skill you add is a dimension in vector space."*
+> _"The algorithm doesn't guess — it measures. Every skill you add is a dimension in vector space."_
 
 ---
 
 ## ✨ Features
 
-| Feature | Description |
-|---|---|
-| 🧮 TF-IDF Vectorization | Converts skill lists into weighted numerical vectors |
-| 📐 Cosine Similarity | Measures angular alignment between user and role vectors |
-| 🎯 Top-3 Recommendations | Ranked career paths with match percentage |
-| 📚 Gap Analysis | Shows matching skills and skills to learn next |
-| 📊 Full Ranking | All 10 roles scored and displayed transparently |
-| 🖥️ Rich GUI | Two-panel dark app with quick-add chips and explainer tab |
-| 📦 Modular Design | `recommender.py` is a clean importable module |
-| 🛡️ Cold Start Handled | Unknown skills accepted with a warning; minimum 3 required |
+| Feature                  | Description                                                |
+| ------------------------ | ---------------------------------------------------------- |
+| 🧮 TF-IDF Vectorization  | Converts skill lists into weighted numerical vectors       |
+| 📐 Cosine Similarity     | Measures angular alignment between user and role vectors   |
+| 🎯 Top-3 Recommendations | Ranked career paths with match percentage                  |
+| 📚 Gap Analysis          | Shows matching skills and skills to learn next             |
+| 📊 Full Ranking          | All 10 roles scored and displayed transparently            |
+| 🖥️ Rich GUI              | Two-panel dark app with quick-add chips and explainer tab  |
+| 📦 Modular Design        | `recommender.py` is a clean importable module              |
+| 🛡️ Cold Start Handled    | Unknown skills accepted with a warning; minimum 3 required |
 
 ---
 
@@ -87,12 +87,13 @@ PHASE 3 — OUTPUT
 **Term Frequency (TF)** = occurrences of skill ÷ total skills in profile
 
 **Inverse Document Frequency (IDF)** = `log(N / (1 + df)) + 1`
+
 - N = total job roles (10)
 - df = number of roles containing that skill
 - Common skills like `python` (appears in 7 roles) get a low IDF weight
 - Rare skills like `bert` or `kafka` get a high IDF weight — they're more distinguishing
 
-**TF-IDF** = `TF × IDF` → a high score means a skill is frequent *in your profile* but rare *across roles*
+**TF-IDF** = `TF × IDF` → a high score means a skill is frequent _in your profile_ but rare _across roles_
 
 ### Cosine Similarity Explained
 
@@ -107,7 +108,7 @@ Score 1.0 → perfectly aligned skill profiles
 Score 0.0 → zero overlap (orthogonal vectors)
 ```
 
-Cosine similarity is **magnitude-invariant**: a profile with 3 skills and one with 15 skills that cover the same *topics* will score equally. Only the *direction* (topic focus) matters — not the length.
+Cosine similarity is **magnitude-invariant**: a profile with 3 skills and one with 15 skills that cover the same _topics_ will score equally. Only the _direction_ (topic focus) matters — not the length.
 
 ---
 
@@ -118,11 +119,11 @@ Cosine similarity is **magnitude-invariant**: a profile with 3 skills and one wi
 python --version  # 3.10+
 ```
 
-| Module | Purpose |
-|---|---|
-| `math` | `sqrt`, `log` for TF-IDF and cosine |
-| `collections.Counter` | Term frequency counting |
-| `tkinter` | GUI framework (bundled with Python) |
+| Module                | Purpose                             |
+| --------------------- | ----------------------------------- |
+| `math`                | `sqrt`, `log` for TF-IDF and cosine |
+| `collections.Counter` | Term frequency counting             |
+| `tkinter`             | GUI framework (bundled with Python) |
 
 ---
 
@@ -165,6 +166,7 @@ python gui_p3.py
 ```
 
 The GUI opens immediately with a two-panel layout:
+
 - **Left panel** — skill entry, quick-add chips, skill tag manager
 - **Right panel** — three tabs: Top Matches, Full Ranking, How It Works
 
@@ -173,17 +175,20 @@ The GUI opens immediately with a two-panel layout:
 ## 📸 Screenshots
 
 ### Top Matches Tab
-> *Ranked recommendation cards with score bars, matching skills, and learning gaps*
+
+> _Ranked recommendation cards with score bars, matching skills, and learning gaps_
 
 ![Top Matches](images\topMatches.png)
 
 ### Full Ranking Tab
-> *All 10 roles scored and visualised with horizontal score bars*
+
+> _All 10 roles scored and visualised with horizontal score bars_
 
 ![Full Ranking](images\FullRanking.png)
 
 ### How It Works Tab
-> *In-app algorithm explainer covering TF-IDF, cosine similarity, and cold start*
+
+> _In-app algorithm explainer covering TF-IDF, cosine similarity, and cold start_
 
 ![Explainer](images/howItWorks.png)
 
@@ -210,15 +215,15 @@ for role_name, score, role_data, matching, missing in results[:3]:
 
 ### Module API Reference
 
-| Function | Returns | Description |
-|---|---|---|
-| `build_vocabulary(job_roles?)` | `list[str]` | 83 unique skills, sorted |
-| `sanitize_skills(raw)` | `list[str]` | Lowercase + strip |
-| `compute_tf(skill_list)` | `dict` | Term frequency scores |
-| `compute_idf(job_roles?, vocab?)` | `dict` | IDF weights per term |
-| `vectorize(skills, vocab, idf)` | `list[float]` | TF-IDF vector (83 dims) |
-| `cosine_similarity(vec_a, vec_b)` | `float` | 0.0 – 1.0 score |
-| `rank_job_roles(skills, ...)` | `list[tuple]` | Full sorted results |
+| Function                          | Returns       | Description              |
+| --------------------------------- | ------------- | ------------------------ |
+| `build_vocabulary(job_roles?)`    | `list[str]`   | 83 unique skills, sorted |
+| `sanitize_skills(raw)`            | `list[str]`   | Lowercase + strip        |
+| `compute_tf(skill_list)`          | `dict`        | Term frequency scores    |
+| `compute_idf(job_roles?, vocab?)` | `dict`        | IDF weights per term     |
+| `vectorize(skills, vocab, idf)`   | `list[float]` | TF-IDF vector (83 dims)  |
+| `cosine_similarity(vec_a, vec_b)` | `float`       | 0.0 – 1.0 score          |
+| `rank_job_roles(skills, ...)`     | `list[tuple]` | Full sorted results      |
 
 Each result tuple: `(role_name, score, role_data, matching_skills, missing_skills)`
 
@@ -228,13 +233,13 @@ Each result tuple: `(role_name, score, role_data, matching_skills, missing_skill
 
 10 job roles, 83 unique skills across 5 domains:
 
-| Domain | Roles |
-|---|---|
-| AI / ML | Data Scientist, Machine Learning Engineer, AI/NLP Engineer |
-| Data | Data Engineer |
-| Web | Frontend Developer, Full Stack Developer, Backend Developer |
-| Cloud / Infra | DevOps Engineer, Cloud Architect |
-| Security | Cybersecurity Analyst |
+| Domain        | Roles                                                       |
+| ------------- | ----------------------------------------------------------- |
+| AI / ML       | Data Scientist, Machine Learning Engineer, AI/NLP Engineer  |
+| Data          | Data Engineer                                               |
+| Web           | Frontend Developer, Full Stack Developer, Backend Developer |
+| Cloud / Infra | DevOps Engineer, Cloud Architect                            |
+| Security      | Cybersecurity Analyst                                       |
 
 ---
 
